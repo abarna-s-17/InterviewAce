@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+/* Subtle "glass" helper */
+.glass {
+  background: rgba(17, 24, 39, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.gradient-hero {
+  background: radial-gradient(1000px 500px at 20% 10%, rgba(59, 130, 246, 0.35), transparent),
+    radial-gradient(800px 420px at 80% 30%, rgba(168, 85, 247, 0.25), transparent),
+    linear-gradient(180deg, rgba(2, 6, 23, 0) 0%, rgba(2, 6, 23, 0.85) 70%);
+}
+
