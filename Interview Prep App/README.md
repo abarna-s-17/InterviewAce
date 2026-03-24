@@ -98,12 +98,31 @@ JWT is stored in the browser under:
 
 ### Frontend (Vercel)
 
-1. Create a Vercel project from the `client/` directory.
-2. Build settings:
-   - Build Command: `npm run build`
+1. Create a Vercel project and set **Root Directory** to `client/` (do not deploy repo root).
+2. Vercel will use `client/vercel.json`:
+   - Build Command: `npm run build:vercel`
    - Output Directory: `dist`
+   - SPA fallback routing for React Router refresh/deep-link support.
 3. Set Environment Variable:
    - `VITE_API_URL` = your Render backend URL, e.g. `https://your-backend.onrender.com`
+4. Redeploy after setting env vars.
+
+### Important Monorepo Deployment Rule
+
+- Deploy **frontend only** from `client/` to Vercel.
+- Deploy **backend only** from `server/` to Render.
+- Do not deploy Express server code on Vercel for this architecture.
+
+### Build Frontend Locally Before Deploy
+
+From `client/`:
+
+```bash
+npm install
+npm run build:vercel
+```
+
+If this command succeeds, Vercel build should also succeed.
 
 ### CORS
 
